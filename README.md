@@ -26,7 +26,12 @@ Web personal en español e inglés: https://dotnosy.github.io/steven-gomez/ · [
 - [x] Pedir la indexación de `/` y `/en/` (Search Console → Inspección de URLs → *Solicitar indexación*).
 - [ ] Completar los pasos 4-6 de [Verificar el SEO con Google](#verificar-el-seo-con-google): resultados enriquecidos, PageSpeed y revisión de *Páginas* e *Internacionalización* pasados unos días.
 - [ ] Enlazar la web desde LinkedIn (*Destacado* o *Sitio web*) y desde el perfil de GitHub.
-- [ ] (Opcional) Añadir una imagen para compartir (`og:image`, 1200×630) y un `apple-touch-icon` (PNG de 180×180).
+- [x] Imagen para compartir por idioma (`og:image`, 1200×630) e icono para iPhone (`apple-touch-icon`).
+- [x] Página 404 bilingüe.
+- [x] Colores en iPhones antiguos (respaldo de `light-dark()` para iOS < 17.5).
+- [x] Email protegido frente a bots de spam.
+- [ ] (Opcional) Estadísticas de visitas sin cookies (GoatCounter).
+- [ ] (Opcional) Formulario de contacto (Formspree).
 
 ## Uso
 
@@ -37,6 +42,7 @@ npm install      # una vez
 npm run dev      # http://localhost:8000; se reconstruye al guardar (recarga el navegador)
 npm run build    # genera dist/
 npm run check    # valida el HTML de dist/
+npm run og       # regenera las imágenes para compartir y el icono (necesita Chrome o Edge)
 npm run lighthouse   # Lighthouse en móvil sobre dist/ (necesita Chrome; con Edge: CHROME_PATH=…)
 ```
 
@@ -58,8 +64,9 @@ Para publicar, haz `git push` a `main`. GitHub Actions construye, valida y publi
 - `**texto**` se muestra en negrita (en `about.paragraphs`).
 - Variables disponibles en los textos: `{name}`, `{initials}`, `{year}` (año actual) y `{years}` (años de experiencia, calculados sumando los meses trabajados).
 - Los proyectos llevan `example: true` (etiqueta "Ejemplo") hasta que los sustituyas por los tuyos.
+- **Si cambias nombre, rol, tagline, ubicación o las tecnologías del puesto actual**, ejecuta `npm run og` y haz commit de los PNG: son la imagen que se ve al compartir el enlace. El build avisa si están desfasadas.
 
-**El build falla y explica el motivo** si un idioma no tiene las mismas claves que `es.js`, si falta un texto o si queda una `{variable}` sin sustituir. Así no se publica nunca una página con huecos.
+**El build falla y explica el motivo** si un idioma no tiene las mismas claves que `es.js`, si falta un texto, si queda una `{variable}` sin sustituir, si falta una imagen para compartir o si tu email aparece en texto plano en el HTML. Así no se publica nunca una página con huecos.
 
 ## Cómo funciona
 
@@ -67,14 +74,21 @@ Para publicar, haz `git push` a `main`. GitHub Actions construye, valida y publi
 content/es.js ─┐                      ┌─► dist/index.html        español (raíz)
 content/en.js ─┼─► scripts/build.mjs ─┼─► dist/en/index.html     inglés
 src/index.html ┘   (render.mjs sobre  ├─► dist/sitemap.xml, robots.txt
-                    un DOM de jsdom)   └─► dist/css, js, assets
+                    un DOM de jsdom)   ├─► dist/404.html            bilingüe
+                                       └─► dist/css, js, assets
 ```
 
 1. `scripts/build.mjs` carga la plantilla `src/index.html` en **jsdom**, un DOM que funciona en Node.
 2. Para cada idioma, `scripts/render.mjs` rellena la plantilla: textos, experiencia, fechas y duraciones, títulos, `<head>` (título, descripción, Open Graph, canonical, `hreflang`, JSON-LD) y el selector de idioma.
 3. Quita las plantillas y los atributos de marcado y guarda el HTML final en `dist/`.
 
-En el navegador, `src/js/main.js` solo añade comportamiento: tema claro/oscuro, menú móvil, enlace activo, animaciones y filtro de proyectos.
+En el navegador, `src/js/main.js` solo añade comportamiento: tema claro/oscuro, menú móvil, enlace activo, animaciones, filtro de proyectos y el enlace de email.
+
+Otros detalles:
+- **Email anti-spam:** el HTML no contiene tu email. El build lo guarda invertido y en base64 en `data-mail`, y `main.js` monta el enlace `mailto:` al cargar. Los bots que recolectan emails leen el HTML sin ejecutar JavaScript, así que no lo encuentran. Sin JavaScript, el botón de email no se muestra. Tu email sigue estando dentro del CV en PDF.
+- **Página 404:** GitHub Pages solo admite una para toda la web. Se genera en español con los textos de todos los idiomas, y un script mínimo la cambia según la URL (`/en/…` → inglés).
+- **Imágenes para compartir:** `scripts/og.mjs` genera una tarjeta de 1200×630 por idioma con los datos de `content/`, haciendo una captura con Chrome o Edge. Se guardan en `src/assets/og/`.
+- **Colores en navegadores antiguos:** cada color se define una vez como pareja claro/oscuro. `light-dark()` y el respaldo para Safari/iOS < 17.5 usan esas mismas variables.
 
 ### Publicación automática (`.github/workflows/deploy.yml`)
 
@@ -96,8 +110,9 @@ Lighthouse bloquea la publicación si SEO, Accesibilidad o Prácticas recomendad
 
 1. Copia `content/en.js` a `content/fr.js` y traduce los valores. Cambia `meta.lang` a `"fr"` y `meta.locale` a `"fr-FR"`.
 2. Añade `"fr"` a `languages` en `site.config.js`.
+3. Ejecuta `npm run og` para generar su imagen para compartir.
 
-La página `/fr/`, los `hreflang`, el sitemap y el selector de idioma se generan solos.
+La página `/fr/`, los `hreflang`, el sitemap, el selector de idioma y los textos de la 404 se generan solos.
 
 ## Estructura
 
@@ -105,13 +120,17 @@ La página `/fr/`, los `hreflang`, el sitemap y el selector de idioma se generan
 content/es.js, en.js     Textos y datos por idioma (lo que se edita)
 site.config.js           URL pública, idiomas, Google Search Console
 src/index.html           Plantilla (estructura + <template>, sin textos)
+src/404.html             Plantilla de la página de error
 src/css/                 reset.css y styles.css (tokens, layout mobile-first)
 src/js/main.js           Comportamiento en el navegador
 src/assets/cv/           CV en PDF
+src/assets/og/           Imágenes para compartir (generadas con npm run og)
+src/apple-touch-icon.png Icono para iPhone (generado con npm run og)
 scripts/build.mjs        Genera dist/ (páginas, sitemap, robots) y valida el contenido
 scripts/render.mjs       Rellena la plantilla (textContent, sin innerHTML)
 scripts/i18n.mjs         Carga de idiomas, comparación de claves, {variables}
-scripts/dev.mjs          Servidor local con reconstrucción automática
+scripts/og.mjs           Genera las imágenes para compartir y el icono
+scripts/dev.mjs          Servidor local con reconstrucción automática (y 404 como en GitHub Pages)
 .github/workflows/       Build, validación, Lighthouse y despliegue
 lighthouserc.json        Umbrales de Lighthouse
 .htmlvalidate.json       Reglas de validación del HTML

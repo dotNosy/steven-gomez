@@ -46,8 +46,13 @@ for (const target of ["content", "src", "scripts", "site.config.js"]) {
   });
 }
 
+// Ruta base de la web publicada (p. ej. /steven-gomez/): la 404 usa rutas absolutas con ella
+const config = (await import(new URL("../site.config.js", import.meta.url).href)).default;
+const BASE = new URL(config.baseUrl).pathname;
+
 createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (BASE !== "/" && path.startsWith(BASE)) path = "/" + path.slice(BASE.length);
   let file = normalize(join(DIST, path));
   if (!file.startsWith(DIST + sep) && file !== DIST) {
     res.writeHead(403).end();
@@ -65,7 +70,9 @@ createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": TYPES[extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
     res.end(await readFile(file));
   } catch {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404");
+    // Igual que GitHub Pages: dist/404.html con código 404
+    const body = await readFile(join(DIST, "404.html")).catch(() => "404");
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" }).end(body);
   }
 }).listen(PORT, () => {
   console.log(`→ http://localhost:${PORT}  (Ctrl+C para parar; los cambios se reconstruyen solos, recarga el navegador)`);

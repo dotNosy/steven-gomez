@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--
+    PLANTILLA de la página 404: scripts/build.mjs la rellena con content/<idioma>.js.
+    GitHub Pages solo admite una 404 para toda la web: se genera en el idioma por defecto
+    y el script del final la cambia al idioma de la URL (/en/… → inglés).
+  -->
+  <meta name="robots" content="noindex">
+  <title></title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      const t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+</head>
+<body>
+  <main class="not-found container">
+    <a class="brand" href="./" data-home data-nf="brand" data-aria-label="ui.brandLabel"><span data-text="profile.initials"></span><span class="brand-dot" aria-hidden="true">.</span></a>
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1 data-nf="title" data-text="notFound.title"></h1>
+    <p class="not-found-text" data-nf="text" data-text="notFound.text"></p>
+    <a class="btn btn-primary" href="./" data-home data-nf="home" data-text="notFound.home"></a>
+    <p class="not-found-langs" data-langs></p>
+  </main>
+
+  <script type="application/json" id="not-found-i18n"></script>
+  <script id="not-found-lang"></script>
+</body>
+</html>

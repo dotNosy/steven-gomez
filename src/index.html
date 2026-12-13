@@ -22,13 +22,18 @@
   <meta property="og:title" content="">
   <meta property="og:description" content="">
   <meta property="og:locale" content="">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="">
+  <meta name="twitter:card" content="summary_large_image">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/styles.css">
 
@@ -142,9 +147,11 @@
       <div class="container contact-inner reveal">
         <h2 class="section-title" data-section-title></h2>
         <p data-text="contact.text"></p>
+        <!-- El email no se escribe en el HTML (anti-spam): el build lo codifica en data-mail
+             y js/main.js monta el enlace al cargar. Sin JavaScript, el botón no se muestra. -->
         <a class="btn btn-primary btn-lg" data-email>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span data-text="profile.email"></span>
+          <span data-mail-text></span>
         </a>
       </div>
     </section>

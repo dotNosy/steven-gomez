@@ -145,6 +145,8 @@ export function renderHead(ctx) {
   setMeta(ctx, 'meta[property="og:title"]', { property: "og:title", content: meta.title });
   setMeta(ctx, 'meta[property="og:description"]', { property: "og:description", content: meta.description });
   setMeta(ctx, 'meta[property="og:locale"]', { property: "og:locale", content: ogLocale(meta.locale) });
+  setMeta(ctx, 'meta[property="og:image"]', { property: "og:image", content: new URL(`assets/og/og-${page.lang}.png`, page.baseUrl).href });
+  setMeta(ctx, 'meta[property="og:image:alt"]', { property: "og:image:alt", content: meta.imageAlt });
   const ogLoc = ctx.$('meta[property="og:locale"]');
   for (const alt of page.alternateLocales) {
     const m = ctx.el("meta");
@@ -162,8 +164,7 @@ export function renderHead(ctx) {
     name: profile.name,
     jobTitle: profile.role,
     description: meta.description,
-    email: `mailto:${profile.email}`,
-    url,
+    url, // sin email: evitamos dejarlo en texto plano para los bots de spam
     address: { "@type": "PostalAddress", addressLocality: profile.location.split(",")[0].trim() },
     knowsAbout: [...new Set(skills.flatMap((s) => s.items))],
     ...(sameAs.length && { sameAs }),
@@ -372,7 +373,9 @@ export function renderProfileLinks(ctx) {
     a.setAttribute("download", profile.cv.downloadName || "");
   }
 
-  for (const a of ctx.doc.querySelectorAll("[data-email]")) a.href = `mailto:${profile.email}`;
+  // Anti-spam: el email no aparece en el HTML. Va invertido y en base64 en data-mail;
+  // src/js/main.js lo decodifica al cargar y monta el enlace mailto:.
+  for (const a of ctx.doc.querySelectorAll("[data-email]")) a.dataset.mail = encodeEmail(profile.email);
 
   const social = ctx.$("[data-social]");
   const items = Object.entries(profile.links || {})
@@ -405,6 +408,8 @@ export function renderProfileLinks(ctx) {
     social.remove();
   }
 }
+
+export const encodeEmail = (email) => Buffer.from([...email].reverse().join(""), "utf8").toString("base64");
 
 /* ---------- Página completa ---------- */
 
@@ -467,5 +472,62 @@ export function renderPage(ctx) {
   // {variables} que hayan quedado sin sustituir en el texto visible
   const leftover = ctx.doc.body.textContent.match(/\{\w+\}/g);
   if (leftover) errors.push(`variables sin sustituir: ${[...new Set(leftover)].join(", ")}`);
+  return errors;
+}
+
+/* ---------- Página 404 ---------- */
+
+/**
+ * Una sola 404 para toda la web (limitación de GitHub Pages): se pinta en el idioma por
+ * defecto e incluye los textos de todos los idiomas; un script mínimo la cambia según la URL.
+ * Las rutas son absolutas (/steven-gomez/css/…) porque se sirve desde cualquier profundidad.
+ */
+export function renderNotFound(ctx, all) {
+  const { doc, d, page } = ctx;
+  const base = new URL(page.baseUrl).pathname;
+  const strings = Object.fromEntries(
+    page.languages.map((l) => {
+      const x = all[l];
+      return [
+        l,
+        {
+          lang: x.meta.lang,
+          title: `${x.notFound.title} · ${x.profile.name}`,
+          heading: x.notFound.title,
+          text: x.notFound.text,
+          home: x.notFound.home,
+          brand: format(x.ui.brandLabel, { name: x.profile.name, initials: x.profile.initials }),
+          href: base + (l === page.defaultLang ? "" : `${l}/`),
+        },
+      ];
+    })
+  );
+
+  const errors = contentErrors(ctx);
+  doc.documentElement.lang = d.meta.lang;
+  doc.title = strings[page.defaultLang].title;
+  fillText(ctx);
+  rewriteRelativeUrls({ ...ctx, page: { ...page, prefix: base } });
+  for (const a of doc.querySelectorAll("[data-home]")) a.href = strings[page.defaultLang].href;
+
+  ctx.$("[data-langs]").replaceChildren(
+    ...page.languages.flatMap((l, i) => {
+      const a = ctx.el("a", { href: strings[l].href, hreflang: l, lang: l, textContent: languageName(l) });
+      return i ? [" · ", a] : [a];
+    })
+  );
+
+  ctx.$("#not-found-i18n").textContent = JSON.stringify({ base, defaultLang: page.defaultLang, strings });
+  ctx.$("#not-found-lang").textContent =
+    `(()=>{const c=JSON.parse(document.getElementById("not-found-i18n").textContent);` +
+    `const p=location.pathname,seg=p.startsWith(c.base)?p.slice(c.base.length).split("/")[0]:"";` +
+    `const s=c.strings[seg];if(!s||seg===c.defaultLang)return;` +
+    `const q=n=>document.querySelector('[data-nf="'+n+'"]');` +
+    `document.documentElement.lang=s.lang;document.title=s.title;` +
+    `q("title").textContent=s.heading;q("text").textContent=s.text;q("home").textContent=s.home;` +
+    `q("brand").setAttribute("aria-label",s.brand);` +
+    `for(const a of document.querySelectorAll("[data-home]"))a.href=s.href})()`;
+
+  cleanup(ctx);
   return errors;
 }

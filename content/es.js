@@ -16,6 +16,8 @@ export default {
     title: "Steven Gómez Vinasco · Backend Developer",
     description:
       "Portfolio de Steven Gómez Vinasco, Backend Developer en Bilbao especializado en Java, Spring, APIs y microservicios.",
+    // Texto alternativo de la imagen para compartir (assets/og/og-es.png; se regenera con `npm run og`)
+    imageAlt: "Steven Gómez Vinasco, Backend Developer en Bilbao: Java, APIs y microservicios",
   },
 
   profile: {
@@ -201,6 +203,13 @@ export default {
 
   footer: {
     text: "© {year} {name} · Hecho con HTML, CSS y JavaScript vanilla.",
+  },
+
+  // Página de error 404 (dirección que no existe)
+  notFound: {
+    title: "Página no encontrada",
+    text: "La página que buscas no existe o ha cambiado de dirección.",
+    home: "Volver al inicio",
   },
 
   // Microtextos de la interfaz y de accesibilidad (lectores de pantalla)

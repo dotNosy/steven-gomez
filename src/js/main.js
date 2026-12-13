@@ -101,6 +101,19 @@ function setupReveal() {
   root.classList.add("js-reveal");
 }
 
+/* ---------- Email (anti-spam) ---------- */
+// El build guarda el email invertido y en base64 en data-mail para que no aparezca
+// en el HTML; aquí se decodifica y se monta el enlace mailto:.
+function setupEmail() {
+  for (const a of document.querySelectorAll("[data-mail]")) {
+    const bytes = Uint8Array.from(atob(a.dataset.mail), (c) => c.charCodeAt(0));
+    const email = [...new TextDecoder().decode(bytes)].reverse().join("");
+    a.href = `mailto:${email}`;
+    const text = a.querySelector("[data-mail-text]");
+    if (text) text.textContent = email;
+  }
+}
+
 /* ---------- Filtro de proyectos ---------- */
 const FILTER_ALL = "*";
 
@@ -125,6 +138,7 @@ function setupProjectFilters() {
   });
 }
 
+setupEmail();
 setupTheme();
 setupMenu();
 setupActiveNav();

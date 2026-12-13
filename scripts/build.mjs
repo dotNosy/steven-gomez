@@ -1,18 +1,21 @@
 // Genera la web estática en dist/:
 //   dist/index.html          idioma por defecto (el primero de site.config.js)
 //   dist/<lang>/index.html   resto de idiomas
+//   dist/404.html           página de error (bilingüe)
 //   dist/sitemap.xml, dist/robots.txt
 //   dist/css, js, assets, favicon.svg (copiados de src/)
 //
 // Uso: npm run build   (falla con código 1 si hay errores de contenido)
 
 import { readFile, writeFile, mkdir, rm, cp } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
 import { loadContent, shapeErrors } from "./i18n.mjs";
-import { createContext, renderPage, pageUrl } from "./render.mjs";
+import { createContext, renderPage, renderNotFound, pageUrl } from "./render.mjs";
+import { cardData, fingerprint } from "./og.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SRC = join(ROOT, "src");
@@ -84,7 +87,8 @@ export async function build({ log = console.log } = {}) {
 
   // 2. dist/ limpio con los estáticos de src/ (menos la plantilla)
   await rm(DIST, { recursive: true, force: true });
-  await cp(SRC, DIST, { recursive: true, filter: (p) => p !== join(SRC, "index.html") && !p.endsWith(".DS_Store") });
+  const templates = new Set([join(SRC, "index.html"), join(SRC, "404.html")]);
+  await cp(SRC, DIST, { recursive: true, filter: (p) => !templates.has(p) && !p.endsWith(".DS_Store") && !p.endsWith("og.json") });
 
   // 3. Una página por idioma
   const template = await readFile(join(SRC, "index.html"), "utf8");
@@ -111,10 +115,54 @@ export async function build({ log = console.log } = {}) {
     dom.window.close();
   }
 
-  // 4. SEO: sitemap y robots
+  // 4. Página 404 (una para toda la web, en el idioma por defecto + cambio por URL)
+  {
+    const dom = new JSDOM(await readFile(join(SRC, "404.html"), "utf8"));
+    const page = {
+      lang: defaultLang,
+      languages: config.languages,
+      defaultLang,
+      baseUrl: config.baseUrl,
+      prefix: "",
+      alternateLocales: [],
+    };
+    const ctx = createContext(dom.window.document, contents[defaultLang], page);
+    for (const e of renderNotFound(ctx, contents)) errors.push(`[404] ${e}`);
+    await writeFile(join(DIST, "404.html"), dom.serialize());
+    pages.push("/404.html");
+    dom.window.close();
+  }
+
+  // 5. Imágenes para compartir: deben existir y corresponder al contenido actual
+  for (const lang of config.languages) {
+    if (!existsSync(join(SRC, "assets", "og", `og-${lang}.png`))) {
+      errors.push(`[${lang}] falta src/assets/og/og-${lang}.png: ejecuta "npm run og"`);
+    }
+  }
+  try {
+    const saved = JSON.parse(await readFile(join(SRC, "assets", "og", "og.json"), "utf8")).fingerprint;
+    const cards = Object.fromEntries(config.languages.map((l) => [l, cardData(contents[l], config.baseUrl)]));
+    if (saved !== fingerprint(cards)) {
+      log('⚠ Las imágenes para compartir no reflejan el contenido actual (nombre, rol, tecnologías…). Ejecuta "npm run og" y haz commit de los PNG.');
+    }
+  } catch {
+    log('⚠ No hay src/assets/og/og.json: ejecuta "npm run og".');
+  }
+
+  // 6. SEO: sitemap y robots
   const page = { languages: config.languages, defaultLang, baseUrl: config.baseUrl };
   await writeFile(join(DIST, "sitemap.xml"), sitemapXml(page, lastModified()));
   await writeFile(join(DIST, "robots.txt"), robotsTxt(config.baseUrl));
+
+  // 7. Anti-spam: ningún email en texto plano en el HTML publicado
+  for (const p of pages) {
+    const file = join(DIST, p.endsWith(".html") ? p : join(p, "index.html"));
+    const html = await readFile(file, "utf8");
+    const emails = new Set(config.languages.map((l) => contents[l].profile.email));
+    for (const email of emails) {
+      if (html.includes(email)) errors.push(`el email aparece en texto plano en ${p}`);
+    }
+  }
 
   if (errors.length) throw new BuildError(errors);
   log(`✓ Build en ${Math.round(performance.now() - started)} ms → ${pages.join(", ")}`);
