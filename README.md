@@ -23,7 +23,7 @@ Web personal en español e inglés: https://dotnosy.github.io/steven-gomez/ · [
 - [x] Pegar el código de Google Search Console en `googleSiteVerification` de `site.config.js`.
 - [x] Verificar la propiedad en Search Console.
 - [x] Enviar `sitemap.xml` en Search Console.
-- [ ] Pedir la indexación de `/` y `/en/` (Search Console → Inspección de URLs → *Solicitar indexación*).
+- [x] Pedir la indexación de `/` y `/en/` (Search Console → Inspección de URLs → *Solicitar indexación*).
 - [ ] Completar los pasos 4-6 de [Verificar el SEO con Google](#verificar-el-seo-con-google): resultados enriquecidos, PageSpeed y revisión de *Páginas* e *Internacionalización* pasados unos días.
 - [ ] Enlazar la web desde LinkedIn (*Destacado* o *Sitio web*) y desde el perfil de GitHub.
 - [ ] (Opcional) Añadir una imagen para compartir (`og:image`, 1200×630) y un `apple-touch-icon` (PNG de 180×180).
