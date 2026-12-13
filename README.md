@@ -13,8 +13,8 @@ Web personal hecha con HTML, CSS y JavaScript vanilla. No usa dependencias ni ne
 - [ ] (Opcional) Añadir una foto en lugar del avatar con las iniciales.
 
 **Publicación y SEO**
-- [ ] Publicar la web (GitHub Pages o Netlify, ver [Publicar](#publicar)).
-- [ ] Sustituir `TU-DOMINIO` por la URL real en `index.html`, `robots.txt` y `sitemap.xml`.
+- [x] Publicar la web en GitHub Pages: https://dotnosy.github.io/steven-gomez/
+- [x] Sustituir `TU-DOMINIO` por la URL real.
 - [ ] Pegar el código de Google Search Console en `<meta name="google-site-verification">` y verificar la propiedad.
 - [ ] Seguir la checklist de [Verificar el SEO con Google](#verificar-el-seo-con-google-tras-publicar).
 - [ ] (Opcional) Añadir una imagen para compartir (`og:image`, 1200×630) y un `apple-touch-icon` (PNG de 180×180).

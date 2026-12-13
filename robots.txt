@@ -1,5 +1,4 @@
-# TODO: sustituye TU-DOMINIO por la URL pública
 User-agent: *
 Allow: /
 
-Sitemap: https://TU-DOMINIO/sitemap.xml
+Sitemap: https://dotnosy.github.io/steven-gomez/sitemap.xml
