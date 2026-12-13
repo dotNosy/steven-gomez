@@ -1,0 +1,13 @@
+/* Reset moderno mínimo */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100dvh; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+p, h1, h2, h3, h4 { overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
+p { text-wrap: pretty; }
+:where(ul, ol)[role="list"] { list-style: none; padding: 0; }
+[hidden] { display: none !important; }

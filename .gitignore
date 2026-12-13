@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos temporales de pruebas
+__test.html

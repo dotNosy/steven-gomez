@@ -1,0 +1,5 @@
+# TODO: sustituye TU-DOMINIO por la URL pública
+User-agent: *
+Allow: /
+
+Sitemap: https://TU-DOMINIO/sitemap.xml

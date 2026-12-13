@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: sustituye TU-DOMINIO por la URL pública. Al añadir un idioma, añade su <url> y su xhtml:link en todas. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://TU-DOMINIO/?lang=es</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://TU-DOMINIO/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://TU-DOMINIO/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://TU-DOMINIO/"/>
+  </url>
+  <url>
+    <loc>https://TU-DOMINIO/?lang=en</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://TU-DOMINIO/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://TU-DOMINIO/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://TU-DOMINIO/"/>
+  </url>
+  <url>
+    <loc>https://TU-DOMINIO/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://TU-DOMINIO/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://TU-DOMINIO/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://TU-DOMINIO/"/>
+  </url>
+</urlset>
