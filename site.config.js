@@ -11,5 +11,5 @@ export default {
   languages: ["es", "en"],
 
   // Código de Google Search Console (método "Etiqueta HTML"). Vacío = no se añade la etiqueta.
-  googleSiteVerification: "",
+  googleSiteVerification: "eg-QW6yfo_Z_spcYijhz_XaYAIP8z_tjBdZ7pvJ3bHE",
 };

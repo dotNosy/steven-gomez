@@ -20,7 +20,8 @@ Web personal en español e inglés: https://dotnosy.github.io/steven-gomez/ · [
 **Publicación y SEO**
 - [x] Publicar la web en GitHub Pages.
 - [x] HTML estático por idioma, sitemap y `lastmod` automáticos.
-- [ ] Pegar el código de Google Search Console en `googleSiteVerification` de `site.config.js` y verificar la propiedad.
+- [x] Pegar el código de Google Search Console en `googleSiteVerification` de `site.config.js`.
+- [ ] Pulsar "Verificar" en Search Console, enviar el sitemap y pedir la indexación.
 - [ ] Seguir la checklist de [Verificar el SEO con Google](#verificar-el-seo-con-google).
 - [ ] (Opcional) Añadir una imagen para compartir (`og:image`, 1200×630) y un `apple-touch-icon` (PNG de 180×180).
 
