@@ -258,7 +258,7 @@ export default {
   },
 
   footer: {
-    text: "© {year} {name} · Built with vanilla HTML, CSS and JavaScript.",
+    text: "© {year} {name}",
   },
 
   // 404 error page (address that does not exist)
