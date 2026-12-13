@@ -6,7 +6,7 @@
 // Usage: npm run og     (needs Chrome or Edge; custom path with CHROME_PATH=…)
 // Run it again after changing name, role, tagline, location or the current job's technologies.
 
-import { writeFile, mkdir, rm, mkdtemp } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, mkdtemp } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -51,31 +51,49 @@ export function fingerprint(cards) {
   return (h >>> 0).toString(16);
 }
 
-const BASE_CSS = `
+// Same fonts as the site, inlined as data URLs (a file:// page cannot load them by path)
+const fontFace = async (family, file) => {
+  const data = (await readFile(join(ROOT, "src", "assets", "fonts", file))).toString("base64");
+  return `@font-face{font-family:"${family}";src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:100 800}`;
+};
+const FONTS_CSS = (await Promise.all([fontFace("Space Grotesk", "space-grotesk.woff2"), fontFace("JetBrains Mono", "jetbrains-mono.woff2")])).join("");
+
+// Colours of the dark "coffee & amber" theme (see the design tokens in src/css/styles.css)
+const BASE_CSS = `${FONTS_CSS}
   *{box-sizing:border-box;margin:0}
   html,body{width:100%;height:100%}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#e7eaf0;
-    background:radial-gradient(900px 520px at 88% -10%,#16304f,transparent 70%),#0f1217;overflow:hidden}
-  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-  .avatar{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;
-    background:linear-gradient(135deg,#5eb0ff,#8a6cff);box-shadow:0 10px 40px rgb(0 0 0/.45)}`;
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eee6d8;
+    background:
+      radial-gradient(900px 520px at 92% -10%,#3a2410,transparent 70%),
+      radial-gradient(700px 420px at -8% 110%,rgb(45 212 191/.12),transparent 70%),
+      #15110e;overflow:hidden}
+  .mono{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .display{font-family:"Space Grotesk",system-ui,sans-serif}
+  .avatar{display:grid;place-items:center;border-radius:50%;color:#1a0f05;font-weight:700;
+    background:linear-gradient(135deg,#fb923c,#2dd4bf);box-shadow:0 10px 40px rgb(0 0 0/.5)}`;
 
 function cardHtml(c) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}
   .card{position:relative;width:1200px;height:630px;padding:72px 80px;display:flex;flex-direction:column}
+  .dots{position:absolute;inset:0;background-image:radial-gradient(rgb(171 159 143/.28) 1.5px,transparent 2px);
+    background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 65% 40%,#000 15%,transparent 75%)}
+  .card>*:not(.dots){position:relative}
   .avatar{width:120px;height:120px;font-size:44px;margin-bottom:40px}
-  h1{font-size:76px;line-height:1.05;letter-spacing:-.02em;font-weight:750}
-  .role{margin-top:20px;font-size:36px;color:#a2acbb;font-weight:500}
-  .role b{color:#5eb0ff;font-weight:600}
-  .loc{margin-top:14px;font-size:26px;color:#a2acbb}
+  h1{font-size:80px;line-height:1.05;letter-spacing:-.035em;font-weight:700}
+  .role{margin-top:20px;font-size:36px;color:#ab9f8f;font-weight:500}
+  .role b{color:#fb923c;font-weight:600}
+  .loc{margin-top:14px;font-size:26px;color:#ab9f8f}
   .tags{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
-  .tag{padding:8px 18px;border-radius:999px;background:#16273b;color:#cfe5ff;font-size:24px}
-  .url{position:absolute;right:80px;top:84px;font-size:24px;color:#5eb0ff}
-  .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#0b63c5,#5eb0ff,#8a6cff)}
+  .tag{padding:8px 18px;border-radius:999px;background:#33200f;color:#f6e3d3;font-size:24px}
+  .url{position:absolute;right:80px;top:84px;font-size:24px;color:#fb923c}
+  .card>.url{position:absolute}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#b93d0a,#fb923c,#2dd4bf)}
+  .card>.bar{position:absolute}
   </style></head><body><div class="card">
+    <div class="dots"></div>
     <div class="avatar mono">${escape(c.initials)}</div>
     <span class="url mono">${escape(c.url)}</span>
-    <h1>${escape(c.name)}</h1>
+    <h1 class="display">${escape(c.name)}</h1>
     <p class="role"><b>${escape(c.role)}</b> · ${escape(c.tagline)}</p>
     <p class="loc">${escape(c.location)}</p>
     <div class="tags">${c.tags.map((t) => `<span class="tag mono">${escape(t)}</span>`).join("")}</div>
@@ -86,7 +104,7 @@ function cardHtml(c) {
 function iconHtml(initials, size) {
   // No rounded corners: iOS applies its own mask
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}
-  body{background:linear-gradient(135deg,#0b63c5,#5a4fd9)}
+  body{background:linear-gradient(135deg,#b93d0a,#0f766e)}
   .wrap{width:${size}px;height:${size}px;display:grid;place-items:center}
   .t{font-size:${Math.round(size * 0.42)}px;font-weight:700;color:#fff}
   </style></head><body><div class="wrap"><span class="t mono">${escape(initials)}</span></div></body></html>`;

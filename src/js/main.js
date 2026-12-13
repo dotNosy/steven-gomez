@@ -16,7 +16,7 @@ function syncTheme() {
   $(".theme-toggle").setAttribute("aria-label", dark ? ui.themeToLight : ui.themeToDark);
   // Match the mobile browser bar to the chosen theme
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-    meta.content = dark ? "#0f1217" : "#f7f8fa";
+    meta.content = dark ? "#15110e" : "#f5f0e6";
   }
 }
 

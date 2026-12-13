@@ -327,7 +327,8 @@ export function renderProjects(root, ctx) {
       else badge.remove();
       ctx.$(".project-desc", el).textContent = p.description;
       ctx.$(".project-cover span", el).textContent = p.title.charAt(0);
-      ctx.$(".project-cover", el).style.setProperty("--hue", String((210 + i * 47) % 360));
+      // Cover colours cycle through the palette variants defined in styles.css
+      ctx.$(".project-cover", el).dataset.cover = String(i % 4);
       fillChips(ctx, ctx.$(".chips", el), p.tags, ui.techList);
 
       const links = ctx.$(".project-links", el);
