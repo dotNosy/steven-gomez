@@ -1,10 +1,11 @@
 /**
  * Content in ENGLISH.
  *
- * Same shape as js/data/es.js. Any key missing here falls back to Spanish.
+ * Published at /en/. Must have the same keys as content/es.js (the build fails otherwise).
+ * `meta` fills the <head>: title, description and Open Graph (link previews).
  * Dates use "YYYY-MM"; `end: null` = present.
  * `**text**` is rendered bold (about.paragraphs only).
- * Variables: {name}, {year} (current year), {years} (years of experience).
+ * Variables: {name}, {initials}, {year} (current year), {years} (years of experience).
  */
 export default {
   meta: {
@@ -196,7 +197,7 @@ export default {
 
   ui: {
     skipLink: "Skip to content",
-    brandLabel: "{name}, go to top",
+    brandLabel: "{initials} · {name}, go to top",
     navLabel: "Main",
     menuOpen: "Open menu",
     menuClose: "Close menu",

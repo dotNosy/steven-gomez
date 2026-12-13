@@ -1,12 +1,13 @@
 /**
- * Contenido en ESPAÑOL (idioma por defecto y de respaldo).
+ * Contenido en ESPAÑOL (idioma por defecto: se publica en la raíz /).
  *
- * Todos los idiomas (js/data/<lang>.js) tienen la misma forma. Si a otro idioma
- * le falta una clave, se usa la de este archivo.
+ * Todos los idiomas (content/<lang>.js) deben tener las mismas claves que este
+ * archivo; si no, `npm run build` falla y dice qué falta.
+ * `meta` rellena el <head>: título, descripción, Open Graph (vista previa al compartir).
  *
  * - Fechas en formato "AAAA-MM"; `end: null` = actualidad.
  * - `**texto**` se muestra en negrita (solo en about.paragraphs).
- * - Variables disponibles en textos: {name}, {year} (año actual), {years} (años de experiencia).
+ * - Variables disponibles en textos: {name}, {initials}, {year} (año actual), {years} (años de experiencia).
  */
 export default {
   meta: {
@@ -205,7 +206,7 @@ export default {
   // Microtextos de la interfaz y de accesibilidad (lectores de pantalla)
   ui: {
     skipLink: "Saltar al contenido",
-    brandLabel: "{name}, ir al inicio",
+    brandLabel: "{initials} · {name}, ir al inicio",
     navLabel: "Principal",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",

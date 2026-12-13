@@ -7,3 +7,8 @@
 
 # Archivos temporales de pruebas
 __test.html
+
+# Dependencias y salida del build
+node_modules/
+dist/
+.lighthouseci/

@@ -1,0 +1,80 @@
+# Construye la web estática, la valida y la publica en GitHub Pages.
+#
+#   push a main         → build + validación + Lighthouse + publicación
+#   pull request        → build + validación + Lighthouse (sin publicar)
+#   día 1 de cada mes   → reconstruye y publica (duraciones "X años y Y meses" al día)
+#   manual              → pestaña Actions → "Build y despliegue" → Run workflow
+
+name: Build y despliegue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un despliegue cada vez, en orden (no se cancela uno a medias)
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build y validación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # fecha del último commit para el lastmod del sitemap
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build (falla si falta algún texto o algún idioma no cuadra)
+        run: npm run build
+
+      - name: Validar HTML
+        run: npm run check
+
+      - name: Lighthouse (móvil)
+        run: npm run lighthouse
+
+      - name: Guardar informes de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: .lighthouseci/reports
+          if-no-files-found: ignore
+
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar en GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

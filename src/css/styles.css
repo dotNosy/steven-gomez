@@ -241,10 +241,10 @@ svg.filled { fill: currentColor; stroke: none; }
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
-  a[aria-current="true"] { color: var(--accent); }
+  a[aria-current="page"] { color: var(--accent); }
 }
 @media (hover: hover) {
-  .lang-switch a:not([aria-current="true"]):hover { color: var(--text); background: var(--surface-2); }
+  .lang-switch a:not([aria-current="page"]):hover { color: var(--text); background: var(--surface-2); }
 }
 
 .site-nav {
@@ -589,3 +589,28 @@ svg.filled { fill: currentColor; stroke: none; }
   transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 .js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   Sin JavaScript: el contenido ya está en el HTML; solo se
+   ocultan los controles que necesitan JS y el menú se muestra
+   como una fila de enlaces bajo la cabecera.
+   ========================================================= */
+html:not(.js) {
+  .menu-toggle, .theme-toggle, .filters { display: none; }
+  .header-inner { flex-wrap: wrap; }
+  .site-nav {
+    position: static;
+    order: 10;
+    inline-size: 100%;
+    padding: 0 0 0.5rem;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    a { font-size: var(--step--1); padding: 0.5rem 0.6rem; }
+  }
+}
+@media (min-width: 48rem) {
+  html:not(.js) .site-nav { order: 0; inline-size: auto; padding: 0; }
+}

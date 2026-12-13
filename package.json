@@ -1,0 +1,21 @@
+{
+  "name": "steven-gomez-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio personal de Steven Gómez Vinasco. HTML estático generado por idioma; sin dependencias en el navegador.",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "html-validate \"dist/**/*.html\"",
+    "lighthouse": "lhci autorun"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.17.0",
+    "html-validate": "^11.29.0",
+    "jsdom": "^31.3.0"
+  }
+}
