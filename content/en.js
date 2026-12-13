@@ -15,7 +15,8 @@ export default {
     description:
       "Portfolio of Steven Gómez Vinasco, a Backend Developer based in Bilbao specialising in Java, Spring, APIs and microservices.",
     // Alt text for the share image (assets/og/og-en.png; regenerate with `npm run og`)
-    imageAlt: "Steven Gómez Vinasco, Backend Developer in Bilbao: Java, APIs and microservices",
+    imageAlt:
+      "Steven Gómez Vinasco, Backend Developer in Bilbao: APIs and microservices",
   },
 
   profile: {
@@ -24,7 +25,7 @@ export default {
     email: "steven.g.v.8@gmail.com",
     greeting: "Hi, I'm",
     role: "Backend Developer",
-    tagline: "Java · APIs · Microservices",
+    tagline: "APIs · Microservices",
     location: "Bilbao, Spain",
     currentCompany: "BBVA Technology",
     // TODO: add your URLs. Empty values hide the icon.
@@ -57,8 +58,15 @@ export default {
     ],
     facts: [
       { label: "Currently", value: "Backend Developer at BBVA Technology" },
-      { label: "Experience", value: "{years}+ years of professional experience" },
-      { label: "Education", value: "BSc in Computer Engineering (UNIR, in progress)" },
+      {
+        label: "Experience",
+        value: "{years}+ years of professional experience",
+      },
+      {
+        label: "Education",
+        value:
+          "Advanced Vocational Training in Multiplatform Application Development (DAM)\n BSc in Computer Engineering (UNIR, in progress)",
+      },
       { label: "Location", value: "Bilbao, Spain" },
     ],
     educationTitle: "Education",
@@ -79,7 +87,17 @@ export default {
         "CI/CD pipelines with Jenkins and GitHub Actions; deployment and monitoring in production.",
         "GitHub Copilot as a development assistant.",
       ],
-      stack: ["Java", "Spring", "gRPC", "JPA", "JDBC", "JUnit", "Mockito", "Jenkins", "GitHub Actions"],
+      stack: [
+        "Java",
+        "Spring",
+        "gRPC",
+        "JPA",
+        "JDBC",
+        "JUnit",
+        "Mockito",
+        "Jenkins",
+        "GitHub Actions",
+      ],
     },
     {
       role: "Backend Developer",
@@ -93,7 +111,16 @@ export default {
         "Service testing with SoapUI and API documentation with Swagger.",
         "Version control with Git (GitFlow), working in Scrum.",
       ],
-      stack: ["Java", "Axis2", "PHP", "REST", "SOAP", "SQL Server", "Swagger", "Git"],
+      stack: [
+        "Java",
+        "Axis2",
+        "PHP",
+        "REST",
+        "SOAP",
+        "SQL Server",
+        "Swagger",
+        "Git",
+      ],
     },
     {
       role: "Full Stack Web Developer",
@@ -107,7 +134,15 @@ export default {
         "Web interfaces with Bootstrap and jQuery.",
         "Application deployment on AWS Elastic Beanstalk.",
       ],
-      stack: ["Laravel", "PHP", "MySQL", "SQL Server", "Bootstrap", "jQuery", "AWS"],
+      stack: [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "SQL Server",
+        "Bootstrap",
+        "jQuery",
+        "AWS",
+      ],
     },
     {
       role: "RPA Developer",
@@ -153,11 +188,37 @@ export default {
 
   skills: [
     { category: "Languages", items: ["Java", "SQL", "PHP", ".NET"] },
-    { category: "Backend & APIs", items: ["Spring", "gRPC", "REST", "SOAP", "Microservices", "JPA", "JDBC", "Axis2", "Laravel", "Swagger"] },
-    { category: "Databases & data", items: ["SQL Server", "MySQL", "SSIS", "SSRS"] },
-    { category: "Testing", items: ["JUnit", "Mockito", "Insomnia", "SoapUI", "Selenium"] },
-    { category: "CI/CD & cloud", items: ["Jenkins", "GitHub Actions", "AWS Elastic Beanstalk"] },
-    { category: "Tools & methodologies", items: ["Git", "GitFlow", "Scrum", "GitHub Copilot", "SAP Scripting"] },
+    {
+      category: "Backend & APIs",
+      items: [
+        "Spring",
+        "gRPC",
+        "REST",
+        "SOAP",
+        "Microservices",
+        "JPA",
+        "JDBC",
+        "Axis2",
+        "Laravel",
+        "Swagger",
+      ],
+    },
+    {
+      category: "Databases & data",
+      items: ["SQL Server", "Oracle SQL", "MySQL", "SSIS", "SSRS"],
+    },
+    {
+      category: "Testing",
+      items: ["JUnit", "Mockito", "Insomnia", "SoapUI", "Selenium"],
+    },
+    {
+      category: "CI/CD & cloud",
+      items: ["Jenkins", "GitHub Actions", "AWS Elastic Beanstalk"],
+    },
+    {
+      category: "Tools & methodologies",
+      items: ["GitFlow", "Scrum", "GitHub Copilot", "Claude Code"],
+    },
     { category: "Frontend", items: ["Bootstrap", "jQuery"] },
   ],
 
@@ -165,7 +226,8 @@ export default {
   projects: [
     {
       title: "Payments API with Spring Boot",
-      description: "REST API to manage transactions with validation, JPA persistence and tests with JUnit and Mockito.",
+      description:
+        "REST API to manage transactions with validation, JPA persistence and tests with JUnit and Mockito.",
       tags: ["Java", "Spring", "JPA", "JUnit"],
       demo: "",
       repo: "",
@@ -173,7 +235,8 @@ export default {
     },
     {
       title: "gRPC microservice",
-      description: "gRPC service with Protobuf contracts, JDBC data access and a CI pipeline on GitHub Actions.",
+      description:
+        "gRPC service with Protobuf contracts, JDBC data access and a CI pipeline on GitHub Actions.",
       tags: ["Java", "gRPC", "GitHub Actions"],
       demo: "",
       repo: "",
@@ -181,7 +244,8 @@ export default {
     },
     {
       title: "This portfolio",
-      description: "Personal site in vanilla HTML, CSS and JavaScript: mobile-first, accessible, multilingual and dependency-free.",
+      description:
+        "Personal site in vanilla HTML, CSS and JavaScript: mobile-first, accessible, multilingual and dependency-free.",
       tags: ["HTML", "CSS", "JavaScript"],
       demo: "",
       repo: "",

@@ -454,7 +454,8 @@ svg.filled { fill: currentColor; stroke: none; }
   border-radius: var(--radius);
   background: var(--bg);
   dt { font-size: var(--step--1); color: var(--muted); }
-  dd { margin: 0; font-weight: 600; }
+  /* pre-line: "\n" in a fact value starts a new line */
+  dd { margin: 0; font-weight: 600; white-space: pre-line; }
 }
 @media (min-width: 56rem) {
   .about-grid { grid-template-columns: 1.6fr 1fr; }
