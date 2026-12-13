@@ -1,13 +1,13 @@
 /**
- * Contenido en ESPAÑOL (idioma por defecto: se publica en la raíz /).
+ * Content in SPANISH (default language, published at the root /).
  *
- * Todos los idiomas (content/<lang>.js) deben tener las mismas claves que este
- * archivo; si no, `npm run build` falla y dice qué falta.
- * `meta` rellena el <head>: título, descripción, Open Graph (vista previa al compartir).
+ * Every language (content/<lang>.js) must have the same keys as this file;
+ * otherwise `npm run build` fails and reports what is missing.
+ * `meta` fills the <head>: title, description and Open Graph (link previews).
  *
- * - Fechas en formato "AAAA-MM"; `end: null` = actualidad.
- * - `**texto**` se muestra en negrita (solo en about.paragraphs).
- * - Variables disponibles en textos: {name}, {initials}, {year} (año actual), {years} (años de experiencia).
+ * - Dates use "YYYY-MM"; `end: null` = present.
+ * - `**text**` is rendered bold (about.paragraphs only).
+ * - Variables available in texts: {name}, {initials}, {year} (current year), {years} (years of experience).
  */
 export default {
   meta: {
@@ -16,7 +16,7 @@ export default {
     title: "Steven Gómez Vinasco · Backend Developer",
     description:
       "Portfolio de Steven Gómez Vinasco, Backend Developer en Bilbao especializado en Java, Spring, APIs y microservicios.",
-    // Texto alternativo de la imagen para compartir (assets/og/og-es.png; se regenera con `npm run og`)
+    // Alt text for the share image (assets/og/og-es.png; regenerate with `npm run og`)
     imageAlt: "Steven Gómez Vinasco, Backend Developer en Bilbao: Java, APIs y microservicios",
   },
 
@@ -29,13 +29,13 @@ export default {
     tagline: "Java · APIs · Microservicios",
     location: "Bilbao, España",
     currentCompany: "BBVA Technology",
-    // TODO: añade tus URLs. Si se dejan vacías, el icono no se muestra.
+    // TODO: add your URLs. Empty values hide the icon.
     links: {
       github: "",
       linkedin: "",
     },
-    // CV aportado por el usuario (no se genera desde la web).
-    // Si `file` queda vacío, el botón de descarga no se muestra.
+    // CV provided by the owner (not generated from the site).
+    // An empty `file` hides the download button.
     cv: {
       file: "assets/cv/cv_steven_gomez.pdf",
       downloadName: "CV-Steven-Gomez.pdf",
@@ -45,7 +45,7 @@ export default {
     contactButton: "Contactar",
   },
 
-  // El orden define la numeración (01., 02., …) y el orden del menú.
+  // The order defines the numbering (01., 02., …) and the menu order.
   sections: {
     about: { nav: "Sobre mí", title: "Sobre mí" },
     experience: { nav: "Experiencia", title: "Experiencia profesional" },
@@ -166,9 +166,9 @@ export default {
   ],
 
   /**
-   * TODO: sustituye estos proyectos de ejemplo por los tuyos.
-   * Mientras `example: true`, la tarjeta muestra la etiqueta de ejemplo.
-   * `demo` y `repo` vacíos ocultan el enlace correspondiente.
+   * TODO: replace these example projects with your own.
+   * While `example: true`, the card shows the example badge.
+   * Empty `demo` or `repo` hides that link.
    */
   projects: [
     {
@@ -205,14 +205,14 @@ export default {
     text: "© {year} {name} · Hecho con HTML, CSS y JavaScript vanilla.",
   },
 
-  // Página de error 404 (dirección que no existe)
+  // 404 error page (address that does not exist)
   notFound: {
     title: "Página no encontrada",
     text: "La página que buscas no existe o ha cambiado de dirección.",
     home: "Volver al inicio",
   },
 
-  // Microtextos de la interfaz y de accesibilidad (lectores de pantalla)
+  // UI and accessibility microcopy (screen readers)
   ui: {
     skipLink: "Saltar al contenido",
     brandLabel: "{initials} · {name}, ir al inicio",

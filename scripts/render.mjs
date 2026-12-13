@@ -1,7 +1,7 @@
-// Pinta los datos de un idioma sobre la plantilla src/index.html.
-// Se ejecuta en el build (Node + jsdom): el HTML publicado ya lleva todo el texto.
-// Todo el texto viene de content/<lang>.js; aquí no hay literales visibles.
-// Se usa textContent / createElement (nunca innerHTML).
+// Renders a language's content into the src/index.html template.
+// Runs at build time (Node + jsdom): the published HTML already contains all the text.
+// All text comes from content/<lang>.js; there are no visible literals here.
+// Uses textContent / createElement (never innerHTML).
 
 import { format, get, languageName, ogLocale } from "./i18n.mjs";
 
@@ -11,7 +11,7 @@ const SOCIAL_ICONS = {
   linkedin: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z",
 };
 
-/* ---------- Fechas y duraciones ---------- */
+/* ---------- Dates and durations ---------- */
 
 const parseYm = (ym) => {
   const [y, m] = ym.split("-").map(Number);
@@ -24,7 +24,7 @@ function monthsBetween(start, end, now) {
   return (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth()) + 1;
 }
 
-/** Años completos de experiencia sumando solo los meses trabajados (respeta huecos). */
+/** Full years of experience, adding up only the months worked (gaps are skipped). */
 export function experienceYears(experience, now = new Date()) {
   const months = experience.reduce((t, j) => t + monthsBetween(j.start, j.end, now), 0);
   return Math.floor(months / 12);
@@ -42,11 +42,11 @@ function duration(start, end, ctx) {
   return parts.join(` ${ctx.d.ui.and} `);
 }
 
-/* ---------- Contexto de pintado ---------- */
+/* ---------- Render context ---------- */
 
 /**
- * @param doc     document de jsdom con la plantilla
- * @param d       contenido del idioma (content/<lang>.js)
+ * @param doc     jsdom document holding the template
+ * @param d       language content (content/<lang>.js)
  * @param page    { lang, languages, defaultLang, baseUrl, prefix, googleSiteVerification }
  */
 export function createContext(doc, d, page) {
@@ -75,7 +75,7 @@ function setDate(el, ym, ctx) {
   }
 }
 
-/** "texto **negrita** texto" → nodos de texto y <strong>, sin innerHTML. */
+/** "text **bold** text" → text nodes and <strong>, without innerHTML. */
 function richText(ctx, el, str) {
   el.replaceChildren();
   for (const part of str.split(/(\*\*[^*]+\*\*)/)) {
@@ -99,7 +99,7 @@ function link(ctx, href, text) {
   return a;
 }
 
-/** URL pública de un idioma: raíz para el idioma por defecto, /<lang>/ para el resto. */
+/** Public URL of a language: root for the default language, /<lang>/ for the rest. */
 export const pageUrl = (page, lang) =>
   new URL(lang === page.defaultLang ? "" : `${lang}/`, page.baseUrl).href;
 
@@ -128,7 +128,7 @@ export function renderHead(ctx) {
   if (page.googleSiteVerification) gsv.content = page.googleSiteVerification;
   else gsv?.remove();
 
-  // canonical + hreflang (recíprocos en todas las páginas)
+  // canonical + hreflang (reciprocal on every page)
   ctx.$('link[rel="canonical"]').href = url;
   const anchor = ctx.$('link[rel="canonical"]');
   const alternates = [...page.languages, "x-default"].map((code) =>
@@ -140,7 +140,7 @@ export function renderHead(ctx) {
   );
   anchor.after(...alternates);
 
-  // Open Graph: cada idioma con su propia vista previa
+  // Open Graph: each language gets its own link preview
   setMeta(ctx, 'meta[property="og:url"]', { property: "og:url", content: url });
   setMeta(ctx, 'meta[property="og:title"]', { property: "og:title", content: meta.title });
   setMeta(ctx, 'meta[property="og:description"]', { property: "og:description", content: meta.description });
@@ -164,7 +164,7 @@ export function renderHead(ctx) {
     name: profile.name,
     jobTitle: profile.role,
     description: meta.description,
-    url, // sin email: evitamos dejarlo en texto plano para los bots de spam
+    url, // no email: keep it out of plain text for spam bots
     address: { "@type": "PostalAddress", addressLocality: profile.location.split(",")[0].trim() },
     knowsAbout: [...new Set(skills.flatMap((s) => s.items))],
     ...(sameAs.length && { sameAs }),
@@ -176,11 +176,11 @@ export function renderHead(ctx) {
   };
   ctx.$("#ld-person").textContent = JSON.stringify(ld);
 
-  // Textos que el JS del navegador necesita en tiempo de ejecución
+  // Strings the browser JS needs at runtime
   const { menuOpen, menuClose, themeToDark, themeToLight } = d.ui;
   ctx.$("#ui-strings").textContent = JSON.stringify({ menuOpen, menuClose, themeToDark, themeToLight });
 
-  // Solo en la raíz: redirige los enlaces antiguos ?lang=xx a /xx/
+  // Root page only: redirect legacy ?lang=xx links to /xx/
   const redirect = ctx.$("#legacy-lang-redirect");
   if (page.lang === page.defaultLang) {
     const others = page.languages.filter((l) => l !== page.defaultLang);
@@ -192,7 +192,7 @@ export function renderHead(ctx) {
   }
 }
 
-/* ---------- Textos simples marcados en la plantilla ---------- */
+/* ---------- Simple texts marked in the template ---------- */
 
 export function fillText(ctx) {
   for (const el of ctx.doc.querySelectorAll("[data-text]")) {
@@ -216,7 +216,7 @@ export function renderNav(root, ctx) {
   root.replaceChildren(...items);
 }
 
-/** Enlaces normales entre páginas de idioma (funcionan sin JavaScript). */
+/** Plain links between language pages (they work without JavaScript). */
 export function renderLangSwitcher(root, ctx) {
   const { page } = ctx;
   root.replaceChildren(
@@ -229,7 +229,7 @@ export function renderLangSwitcher(root, ctx) {
         textContent: code.toUpperCase(),
         title: languageName(code),
       });
-      // El nombre accesible empieza por el texto visible (WCAG 2.5.3): "EN · English"
+      // The accessible name starts with the visible text (WCAG 2.5.3): "EN · English"
       a.setAttribute("aria-label", `${code.toUpperCase()} · ${languageName(code)}`);
       if (code === page.lang) a.setAttribute("aria-current", "page");
       return a;
@@ -237,7 +237,7 @@ export function renderLangSwitcher(root, ctx) {
   );
 }
 
-/* ---------- Secciones ---------- */
+/* ---------- Sections ---------- */
 
 export function renderSectionTitles(ctx) {
   Object.entries(ctx.d.sections).forEach(([key, s], i) => {
@@ -357,12 +357,12 @@ export function renderFilters(root, ctx) {
   );
 }
 
-/* ---------- Enlaces del perfil: CV, email, redes ---------- */
+/* ---------- Profile links: CV, email, social ---------- */
 
 export function renderProfileLinks(ctx) {
   const { profile, ui } = ctx.d;
 
-  // CV: si no hay archivo configurado, se quita el botón (sin enlaces rotos).
+  // CV: without a configured file the button is removed (no broken links).
   for (const a of ctx.doc.querySelectorAll("[data-cv]")) {
     if (!profile.cv?.file) {
       a.remove();
@@ -373,8 +373,8 @@ export function renderProfileLinks(ctx) {
     a.setAttribute("download", profile.cv.downloadName || "");
   }
 
-  // Anti-spam: el email no aparece en el HTML. Va invertido y en base64 en data-mail;
-  // src/js/main.js lo decodifica al cargar y monta el enlace mailto:.
+  // Anti-spam: the email never appears in the HTML. It is stored reversed and base64-encoded
+  // in data-mail; src/js/main.js decodes it on load and builds the mailto: link.
   for (const a of ctx.doc.querySelectorAll("[data-email]")) a.dataset.mail = encodeEmail(profile.email);
 
   const social = ctx.$("[data-social]");
@@ -411,9 +411,9 @@ export function renderProfileLinks(ctx) {
 
 export const encodeEmail = (email) => Buffer.from([...email].reverse().join(""), "utf8").toString("base64");
 
-/* ---------- Página completa ---------- */
+/* ---------- Full page ---------- */
 
-/** Ajusta rutas relativas para páginas en subcarpetas (/en/ → ../css/…). */
+/** Adjusts relative URLs for pages in subfolders (/en/ → ../css/…). */
 function rewriteRelativeUrls(ctx) {
   if (!ctx.page.prefix) return;
   const isRelative = (v) => v && !/^(#|[a-z][a-z0-9+.-]*:|\/|\?)/i.test(v);
@@ -425,10 +425,10 @@ function rewriteRelativeUrls(ctx) {
   }
 }
 
-/** Limpia lo que solo servía para pintar: plantillas y atributos de marcado. */
+/** Removes what was only needed for rendering: templates and marker attributes. */
 function cleanup(ctx) {
   for (const t of ctx.doc.querySelectorAll("template")) t.remove();
-  // Comentarios de la plantilla (instrucciones para quien edita, no para el visitante)
+  // Template comments (notes for whoever edits it, not for visitors)
   const walker = ctx.doc.createTreeWalker(ctx.doc, 128 /* NodeFilter.SHOW_COMMENT */);
   const comments = [];
   while (walker.nextNode()) comments.push(walker.currentNode);
@@ -439,15 +439,15 @@ function cleanup(ctx) {
   }
 }
 
-/** Errores de contenido: textos vacíos o {variables} sin sustituir. */
+/** Content errors: empty texts or unreplaced {variables}. */
 function contentErrors(ctx) {
   const errors = [];
   for (const el of ctx.doc.querySelectorAll("[data-text]")) {
     const key = el.dataset.text;
-    if (get(ctx.d, key) == null || get(ctx.d, key) === "") errors.push(`texto vacío o inexistente: "${key}"`);
+    if (get(ctx.d, key) == null || get(ctx.d, key) === "") errors.push(`empty or missing text: "${key}"`);
   }
   for (const el of ctx.doc.querySelectorAll("[data-aria-label]")) {
-    if (!get(ctx.d, el.dataset.ariaLabel)) errors.push(`aria-label vacío o inexistente: "${el.dataset.ariaLabel}"`);
+    if (!get(ctx.d, el.dataset.ariaLabel)) errors.push(`empty or missing aria-label: "${el.dataset.ariaLabel}"`);
   }
   return errors;
 }
@@ -466,21 +466,21 @@ export function renderPage(ctx) {
   renderProjects(ctx.$("[data-projects]"), ctx);
   renderFilters(ctx.$("[data-filters]"), ctx);
   rewriteRelativeUrls(ctx);
-  renderLangSwitcher(ctx.$("[data-langs]"), ctx); // después: sus rutas ya son relativas a la página
+  renderLangSwitcher(ctx.$("[data-langs]"), ctx); // last: its URLs are already relative to the page
   cleanup(ctx);
 
-  // {variables} que hayan quedado sin sustituir en el texto visible
+  // {variables} left unreplaced in the visible text
   const leftover = ctx.doc.body.textContent.match(/\{\w+\}/g);
-  if (leftover) errors.push(`variables sin sustituir: ${[...new Set(leftover)].join(", ")}`);
+  if (leftover) errors.push(`unreplaced variables: ${[...new Set(leftover)].join(", ")}`);
   return errors;
 }
 
-/* ---------- Página 404 ---------- */
+/* ---------- 404 page ---------- */
 
 /**
- * Una sola 404 para toda la web (limitación de GitHub Pages): se pinta en el idioma por
- * defecto e incluye los textos de todos los idiomas; un script mínimo la cambia según la URL.
- * Las rutas son absolutas (/steven-gomez/css/…) porque se sirve desde cualquier profundidad.
+ * A single 404 for the whole site (GitHub Pages limitation): rendered in the default
+ * language with every language's strings embedded; a tiny script switches it by URL.
+ * URLs are absolute (/steven-gomez/css/…) because it is served at any depth.
  */
 export function renderNotFound(ctx, all) {
   const { doc, d, page } = ctx;

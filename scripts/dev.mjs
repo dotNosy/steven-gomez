@@ -1,5 +1,5 @@
-// Servidor de desarrollo: construye, sirve dist/ y vuelve a construir al guardar cambios.
-// Uso: npm run dev   (puerto: PORT=3000 npm run dev)
+// Dev server: builds, serves dist/ and rebuilds when files change.
+// Usage: npm run dev   (port: PORT=3000 npm run dev)
 
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -37,7 +37,7 @@ async function rebuild() {
 
 await rebuild();
 
-// Reconstruye al cambiar contenido, plantilla, estilos o scripts (con un pequeño retardo)
+// Rebuild when content, template, styles or scripts change (debounced)
 let timer;
 for (const target of ["content", "src", "scripts", "site.config.js"]) {
   watch(join(ROOT, target), { recursive: true }, () => {
@@ -46,7 +46,7 @@ for (const target of ["content", "src", "scripts", "site.config.js"]) {
   });
 }
 
-// Ruta base de la web publicada (p. ej. /steven-gomez/): la 404 usa rutas absolutas con ella
+// Base path of the published site (e.g. /steven-gomez/): the 404 page uses absolute URLs with it
 const config = (await import(new URL("../site.config.js", import.meta.url).href)).default;
 const BASE = new URL(config.baseUrl).pathname;
 
@@ -60,7 +60,7 @@ createServer(async (req, res) => {
   }
   try {
     if ((await stat(file)).isDirectory()) {
-      // Igual que GitHub Pages: /en → /en/ (si no, las rutas relativas no cuadran)
+      // Same as GitHub Pages: /en → /en/ (otherwise relative URLs break)
       if (!path.endsWith("/")) {
         res.writeHead(301, { Location: `${path}/` }).end();
         return;
@@ -70,10 +70,10 @@ createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": TYPES[extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
     res.end(await readFile(file));
   } catch {
-    // Igual que GitHub Pages: dist/404.html con código 404
+    // Same as GitHub Pages: serve dist/404.html with status 404
     const body = await readFile(join(DIST, "404.html")).catch(() => "404");
     res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" }).end(body);
   }
 }).listen(PORT, () => {
-  console.log(`→ http://localhost:${PORT}  (Ctrl+C para parar; los cambios se reconstruyen solos, recarga el navegador)`);
+  console.log(`→ http://localhost:${PORT}  (Ctrl+C to stop; changes rebuild automatically, reload the browser)`);
 });

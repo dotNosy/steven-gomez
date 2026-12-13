@@ -2,7 +2,7 @@
   "name": "steven-gomez-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio personal de Steven Gómez Vinasco. HTML estático generado por idioma; sin dependencias en el navegador.",
+  "description": "Personal portfolio of Steven Gómez Vinasco. Static HTML generated per language; no browser dependencies.",
   "type": "module",
   "engines": {
     "node": ">=26"

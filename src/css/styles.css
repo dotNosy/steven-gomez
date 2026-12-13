@@ -4,7 +4,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Paleta: cada color se define UNA vez, con su valor claro y oscuro */
+  /* Palette: each colour is defined ONCE, with its light and dark value */
   --bg-light:                 #f7f8fa;
   --bg-dark:                  #0f1217;
   --surface-light:            #ffffff;
@@ -26,7 +26,7 @@
   --shadow-tint-light:        rgb(20 30 50 / 0.07);
   --shadow-tint-dark:         rgb(0 0 0 / 0.35);
 
-  /* Color activo según el tema (light-dark() sigue a color-scheme) */
+  /* Active colour for the current theme (light-dark() follows color-scheme) */
   --bg:                       light-dark(var(--bg-light), var(--bg-dark));
   --surface:                  light-dark(var(--surface-light), var(--surface-dark));
   --surface-2:                light-dark(var(--surface-2-light), var(--surface-2-dark));
@@ -61,8 +61,8 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Respaldo para navegadores sin light-dark() (Safari/iOS < 17.5):
-   mismo resultado usando la paleta de arriba con media queries. */
+/* Fallback for browsers without light-dark() (Safari/iOS < 17.5):
+   same result using the palette above with media queries. */
 @supports not (color: light-dark(#000, #fff)) {
   :root {
     --bg: var(--bg-light);
@@ -104,7 +104,7 @@
   }
 }
 
-/* Tema forzado por el usuario */
+/* Theme forced by the user */
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"]  { color-scheme: dark; }
 
@@ -165,7 +165,7 @@ svg.filled { fill: currentColor; stroke: none; }
 }
 
 /* =========================================================
-   Botones y chips
+   Buttons and chips
    ========================================================= */
 .btn {
   display: inline-flex;
@@ -233,7 +233,7 @@ svg.filled { fill: currentColor; stroke: none; }
 }
 
 /* =========================================================
-   Header y navegación (mobile-first)
+   Header and navigation (mobile-first)
    ========================================================= */
 .site-header {
   position: sticky;
@@ -245,8 +245,8 @@ svg.filled { fill: currentColor; stroke: none; }
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--border);
 }
-/* backdrop-filter crea un "containing block" para position:fixed:
-   se desactiva con el menú abierto para que ocupe toda la pantalla */
+/* backdrop-filter creates a containing block for position:fixed:
+   disable it while the menu is open so it covers the whole screen */
 .menu-open .site-header {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -271,12 +271,12 @@ svg.filled { fill: currentColor; stroke: none; }
   .brand-dot { color: var(--accent); }
 }
 
-/* Icono hamburguesa ↔ cerrar */
+/* Hamburger ↔ close icon */
 .menu-toggle .icon-close,
 .menu-open .menu-toggle .icon-open { display: none; }
 .menu-open .menu-toggle .icon-close { display: block; }
 
-/* Tema: icono según el tema activo */
+/* Theme: icon for the active theme */
 .icon-sun { display: none; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .icon-sun  { display: block; }
@@ -285,12 +285,12 @@ svg.filled { fill: currentColor; stroke: none; }
 :root[data-theme="dark"] .icon-sun  { display: block; }
 :root[data-theme="dark"] .icon-moon { display: none; }
 
-/* Menú móvil a pantalla completa */
+/* Full-screen mobile menu */
 .menu-toggle,
 .theme-toggle,
 .lang-switch { position: relative; z-index: 2; }
 
-/* Selector de idioma (ES / EN) */
+/* Language switcher (ES / EN) */
 .lang-switch {
   display: flex;
   font-family: var(--font-mono);
@@ -426,7 +426,7 @@ svg.filled { fill: currentColor; stroke: none; }
 .social { display: flex; gap: 0.25rem; margin-top: var(--space-xs); margin-left: -0.6rem; }
 
 /* =========================================================
-   Secciones
+   Sections
    ========================================================= */
 .section { padding-block: var(--space-xl); }
 .section:nth-of-type(even) { background: var(--surface); border-block: 1px solid var(--border); }
@@ -441,7 +441,7 @@ svg.filled { fill: currentColor; stroke: none; }
 }
 .subsection-title { font-size: var(--step-1); margin: var(--space-l) 0 var(--space-m); }
 
-/* Sobre mí */
+/* About */
 .about-grid { display: grid; gap: var(--space-l); }
 .about-text { display: grid; gap: var(--space-m); align-content: start; max-width: 65ch; }
 
@@ -476,7 +476,7 @@ svg.filled { fill: currentColor; stroke: none; }
 .edu-title { font-weight: 600; }
 .edu-meta { color: var(--muted); font-size: var(--step--1); }
 
-/* Experiencia: timeline */
+/* Experience: timeline */
 .timeline {
   position: relative;
   display: grid;
@@ -523,7 +523,7 @@ svg.filled { fill: currentColor; stroke: none; }
   li::marker { color: var(--accent); }
 }
 
-/* Tecnologías */
+/* Skills */
 .skills-grid {
   display: grid;
   gap: var(--space-m);
@@ -537,12 +537,12 @@ svg.filled { fill: currentColor; stroke: none; }
   h3 { font-size: var(--step-0); margin-bottom: var(--space-s); }
 }
 
-/* Proyectos */
+/* Projects */
 .filters {
   display: flex;
   gap: 0.5rem;
   margin-bottom: var(--space-m);
-  /* Scroll horizontal en móvil en lugar de varias filas */
+  /* Horizontal scroll on mobile instead of several rows */
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
@@ -628,7 +628,7 @@ svg.filled { fill: currentColor; stroke: none; }
 }
 .projects-empty { color: var(--muted); }
 
-/* Contacto */
+/* Contact */
 .contact-inner {
   display: grid;
   justify-items: center;
@@ -648,7 +648,7 @@ svg.filled { fill: currentColor; stroke: none; }
 }
 
 /* =========================================================
-   Animación de entrada (solo si JS la activa)
+   Reveal animation (only when JS enables it)
    ========================================================= */
 .js-reveal .reveal {
   opacity: 0;
@@ -658,9 +658,9 @@ svg.filled { fill: currentColor; stroke: none; }
 .js-reveal .reveal.is-visible { opacity: 1; transform: none; }
 
 /* =========================================================
-   Sin JavaScript: el contenido ya está en el HTML; solo se
-   ocultan los controles que necesitan JS y el menú se muestra
-   como una fila de enlaces bajo la cabecera.
+   Without JavaScript: the content is already in the HTML; only
+   the controls that need JS are hidden, and the menu is shown
+   as a row of links below the header.
    ========================================================= */
 html:not(.js) {
   .menu-toggle, .theme-toggle, .filters, [data-mail] { display: none; }
@@ -683,7 +683,7 @@ html:not(.js) {
 }
 
 /* =========================================================
-   Página 404
+   404 page
    ========================================================= */
 .not-found {
   min-height: 100svh;

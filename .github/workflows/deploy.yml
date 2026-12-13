@@ -1,11 +1,11 @@
-# Construye la web estática, la valida y la publica en GitHub Pages.
+# Builds the static site, validates it and publishes it to GitHub Pages.
 #
-#   push a main         → build + validación + Lighthouse + publicación
-#   pull request        → build + validación + Lighthouse (sin publicar)
-#   día 1 de cada mes   → reconstruye y publica (duraciones "X años y Y meses" al día)
-#   manual              → pestaña Actions → "Build y despliegue" → Run workflow
+#   push to main         → build + validation + Lighthouse + deploy
+#   pull request         → build + validation + Lighthouse (no deploy)
+#   1st of every month   → rebuild and deploy (keeps job durations up to date)
+#   manual               → Actions tab → "Build and deploy" → Run workflow
 
-name: Build y despliegue
+name: Build and deploy
 
 on:
   push:
@@ -18,19 +18,19 @@ on:
 permissions:
   contents: read
 
-# Un despliegue cada vez, en orden (no se cancela uno a medias)
+# One deployment at a time, in order (never cancel one halfway)
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build y validación
+    name: Build and validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # fecha del último commit para el lastmod del sitemap
+          fetch-depth: 0 # last commit date, used for the sitemap lastmod
 
       - uses: actions/setup-node@v7
         with:
@@ -39,16 +39,16 @@ jobs:
 
       - run: npm ci
 
-      - name: Build (falla si falta algún texto o algún idioma no cuadra)
+      - name: Build (fails on missing texts or mismatched languages)
         run: npm run build
 
-      - name: Validar HTML
+      - name: Validate HTML
         run: npm run check
 
-      - name: Lighthouse (móvil)
+      - name: Lighthouse (mobile)
         run: npm run lighthouse
 
-      - name: Guardar informes de Lighthouse
+      - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -65,7 +65,7 @@ jobs:
           path: dist
 
   deploy:
-    name: Publicar en GitHub Pages
+    name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest

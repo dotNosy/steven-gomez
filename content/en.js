@@ -32,7 +32,7 @@ export default {
       github: "",
       linkedin: "",
     },
-    // TODO: if you have an English CV, copy it to assets/cv/ and point `file` to it.
+    // TODO: if you have an English CV, copy it to src/assets/cv/ and point `file` to it.
     cv: {
       file: "assets/cv/cv_steven_gomez.pdf",
       downloadName: "CV-Steven-Gomez.pdf",

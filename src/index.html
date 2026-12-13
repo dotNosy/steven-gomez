@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <!--
-    PLANTILLA: scripts/build.mjs la rellena para cada idioma con content/<idioma>.js
-    y site.config.js, y genera dist/index.html, dist/en/index.html…
-    No escribas textos aquí: edita los archivos de content/.
+    TEMPLATE: scripts/build.mjs fills it for each language with content/<lang>.js
+    and site.config.js, producing dist/index.html, dist/en/index.html…
+    Do not write texts here: edit the files in content/.
   -->
   <title></title>
   <meta name="description" content="">
@@ -15,7 +15,7 @@
   <meta name="google-site-verification" content="">
 
   <link rel="canonical" href="">
-  <!-- aquí el build añade los <link rel="alternate" hreflang> de cada idioma -->
+  <!-- the build adds one <link rel="alternate" hreflang> per language here -->
 
   <meta property="og:type" content="profile">
   <meta property="og:url" content="">
@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Antes de pintar: tema guardado (evita parpadeo) y marca de que hay JavaScript -->
+  <!-- Before first paint: saved theme (avoids flashing) and a flag that JavaScript is on -->
   <script>
     document.documentElement.classList.add("js");
     try {
@@ -102,7 +102,7 @@
       </div>
     </section>
 
-    <!-- SOBRE MÍ -->
+    <!-- ABOUT -->
     <section id="sobre-mi" class="section" data-section="about">
       <div class="container">
         <h2 class="section-title" data-section-title></h2>
@@ -116,7 +116,7 @@
       </div>
     </section>
 
-    <!-- EXPERIENCIA -->
+    <!-- EXPERIENCE -->
     <section id="experiencia" class="section" data-section="experience">
       <div class="container">
         <h2 class="section-title" data-section-title></h2>
@@ -124,7 +124,7 @@
       </div>
     </section>
 
-    <!-- TECNOLOGÍAS -->
+    <!-- SKILLS -->
     <section id="tecnologias" class="section" data-section="skills">
       <div class="container">
         <h2 class="section-title" data-section-title></h2>
@@ -132,7 +132,7 @@
       </div>
     </section>
 
-    <!-- PROYECTOS -->
+    <!-- PROJECTS -->
     <section id="proyectos" class="section" data-section="projects">
       <div class="container">
         <h2 class="section-title" data-section-title></h2>
@@ -142,13 +142,13 @@
       </div>
     </section>
 
-    <!-- CONTACTO -->
+    <!-- CONTACT -->
     <section id="contacto" class="section contact" data-section="contact">
       <div class="container contact-inner reveal">
         <h2 class="section-title" data-section-title></h2>
         <p data-text="contact.text"></p>
-        <!-- El email no se escribe en el HTML (anti-spam): el build lo codifica en data-mail
-             y js/main.js monta el enlace al cargar. Sin JavaScript, el botón no se muestra. -->
+        <!-- The email is not written in the HTML (anti-spam): the build encodes it in data-mail
+             and js/main.js builds the link on load. Without JavaScript the button is hidden. -->
         <a class="btn btn-primary btn-lg" data-email>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <span data-mail-text></span>
@@ -164,7 +164,7 @@
   </footer>
 
 
-  <!-- ===== Plantillas (las usa scripts/render.mjs; no llegan al HTML publicado) ===== -->
+  <!-- ===== Templates (used by scripts/render.mjs; removed from the published HTML) ===== -->
   <template id="tpl-experience">
     <li class="timeline-item reveal">
       <article>

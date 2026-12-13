@@ -1,14 +1,14 @@
 # macOS
 .DS_Store
 
-# Editores
+# Editors
 .vscode/
 .idea/
 
-# Archivos temporales de pruebas
+# Temporary test files
 __test.html
 
-# Dependencias y salida del build
+# Dependencies and build output
 node_modules/
 dist/
 .lighthouseci/

@@ -1,10 +1,10 @@
-// Genera las imágenes para compartir (Open Graph, 1200×630) de cada idioma y el icono de iPhone.
-//   src/assets/og/og-<lang>.png     tarjeta para LinkedIn, WhatsApp, X…
-//   src/apple-touch-icon.png        icono 180×180 para "Añadir a pantalla de inicio"
-//   src/assets/og/og.json           huella del contenido usado (el build avisa si cambia)
+// Generates the share images (Open Graph, 1200×630) for each language and the iPhone icon.
+//   src/assets/og/og-<lang>.png     card for LinkedIn, WhatsApp, X…
+//   src/apple-touch-icon.png        180×180 icon for "Add to Home Screen"
+//   src/assets/og/og.json           fingerprint of the content used (the build warns if it changes)
 //
-// Uso: npm run og     (necesita Chrome o Edge; ruta personalizada con CHROME_PATH=…)
-// Vuelve a ejecutarlo si cambias nombre, rol, tagline, ubicación o tecnologías del puesto actual.
+// Usage: npm run og     (needs Chrome or Edge; custom path with CHROME_PATH=…)
+// Run it again after changing name, role, tagline, location or the current job's technologies.
 
 import { writeFile, mkdir, rm, mkdtemp } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -29,7 +29,7 @@ const BROWSERS = [
 
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-/** Datos que aparecen en la tarjeta (si cambian, hay que regenerar). */
+/** Data shown on the card (if it changes, the images must be regenerated). */
 export function cardData(d, baseUrl) {
   const current = d.experience.find((j) => !j.end) ?? d.experience[0];
   return {
@@ -43,7 +43,7 @@ export function cardData(d, baseUrl) {
   };
 }
 
-/** Huella corta de los datos de todas las tarjetas, para detectar si están desfasadas. */
+/** Short fingerprint of all cards' data, to detect stale images. */
 export function fingerprint(cards) {
   const json = JSON.stringify(cards);
   let h = 0;
@@ -84,7 +84,7 @@ function cardHtml(c) {
 }
 
 function iconHtml(initials, size) {
-  // Sin esquinas redondeadas: iOS aplica su propia máscara
+  // No rounded corners: iOS applies its own mask
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}
   body{background:linear-gradient(135deg,#0b63c5,#5a4fd9)}
   .wrap{width:${size}px;height:${size}px;display:grid;place-items:center}
@@ -114,7 +114,7 @@ function screenshot(browser, html, out, width, height, tmp) {
 
 async function main() {
   const browser = BROWSERS.find((p) => p && existsSync(p));
-  if (!browser) throw new Error("No encuentro Chrome ni Edge. Indica la ruta con CHROME_PATH=…");
+  if (!browser) throw new Error("Chrome or Edge not found. Set the path with CHROME_PATH=…");
 
   const config = (await import(pathToFileURL(join(ROOT, "site.config.js")).href)).default;
   await mkdir(OUT, { recursive: true });
@@ -130,15 +130,15 @@ async function main() {
       console.log(`✓ ${out.replace(ROOT + "/", "")}`);
     }
 
-    // Icono: se renderiza a 540 px (los navegadores headless tienen un ancho mínimo)
-    // y se reduce a 180 px con sips (macOS). Si no hay sips, se deja a 540 px: iOS lo escala.
+    // Icon: rendered at 540 px (headless browsers enforce a minimum width) and scaled
+    // down to 180 px with sips (macOS). Without sips it stays at 540 px: iOS scales it.
     const [defaultLang] = config.languages;
     const icon = join(ROOT, "src", "apple-touch-icon.png");
     await screenshot(browser, iconHtml(cards[defaultLang].initials, 540), icon, 540, 540, tmp);
     try {
       execFileSync("sips", ["-z", "180", "180", icon], { stdio: "ignore" });
     } catch {
-      /* sin sips: icono de 540 px */
+      /* no sips: keep the 540 px icon */
     }
     console.log(`✓ ${icon.replace(ROOT + "/", "")}`);
 

@@ -66,7 +66,7 @@ Para publicar, haz `git push` a `main`. GitHub Actions construye, valida y publi
 - Los proyectos llevan `example: true` (etiqueta "Ejemplo") hasta que los sustituyas por los tuyos.
 - **Si cambias nombre, rol, tagline, ubicación o las tecnologías del puesto actual**, ejecuta `npm run og` y haz commit de los PNG: son la imagen que se ve al compartir el enlace. El build avisa si están desfasadas.
 
-**El build falla y explica el motivo** si un idioma no tiene las mismas claves que `es.js`, si falta un texto, si queda una `{variable}` sin sustituir, si falta una imagen para compartir o si tu email aparece en texto plano en el HTML. Así no se publica nunca una página con huecos.
+**El build falla y explica el motivo** si un idioma no tiene las mismas claves que `es.js`, si falta un texto, si queda una `{variable}` sin sustituir, si falta una imagen para compartir o si tu email aparece en texto plano en el HTML. Así no se publica nunca una página con huecos. Los mensajes del build están en inglés, como el resto del código; por ejemplo: `✗ [en] missing "ui.filterAll" (compared to es.js)`.
 
 ## Cómo funciona
 
@@ -97,7 +97,7 @@ Otros detalles:
 | `push` a `main` | build → validación HTML → Lighthouse → publica |
 | Pull request | build → validación → Lighthouse (sin publicar) |
 | Día 1 de cada mes | reconstruye y publica, para que las duraciones ("2 años y 7 meses") y el año estén al día |
-| Manual | *Actions → Build y despliegue → Run workflow* |
+| Manual | *Actions → Build and deploy → Run workflow* |
 
 Lighthouse bloquea la publicación si SEO, Accesibilidad o Prácticas recomendadas bajan de 95. Rendimiento solo avisa. Los informes se guardan como artefacto `lighthouse` en cada ejecución.
 
